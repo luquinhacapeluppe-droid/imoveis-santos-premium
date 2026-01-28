@@ -1,0 +1,42 @@
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="/" aria-label="Home">
+      <span class="brand__mark">◼︎</span>
+      <span class="brand__name">{{ site.brandName }}</span>
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="/imoveis/">Imóveis</a>
+      <a href="/curadorias/">Curadorias</a>
+      <a href="/bairros/">Bairros</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/contato/">Contato</a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--ghost" href="/imoveis/">Ver imóveis</a>
+      <a class="btn btn--primary" target="_blank" rel="noopener"
+         href="{{ site.whatsappBaseLink }}?text={{ 'Olá! Quero ajuda para encontrar um imóvel em Santos.' | url_encode }}">
+        Falar com especialista
+      </a>
+
+      <button class="menuBtn" aria-label="Abrir menu" data-menu-btn>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobileMenu" data-mobile-menu>
+    <div class="container mobileMenu__inner">
+      <a href="/imoveis/">Imóveis</a>
+      <a href="/curadorias/">Curadorias</a>
+      <a href="/bairros/">Bairros</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/contato/">Contato</a>
+      <a class="btn btn--primary" target="_blank" rel="noopener"
+         href="{{ site.whatsappBaseLink }}?text={{ 'Olá! Quero ajuda para encontrar um imóvel em Santos.' | url_encode }}">
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</header>

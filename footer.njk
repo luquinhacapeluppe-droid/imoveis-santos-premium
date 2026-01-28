@@ -1,0 +1,26 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <div class="footer__brand">{{ site.brandName }}</div>
+      <div class="muted">Curadoria premium de imóveis em Santos. Compra e locação.</div>
+    </div>
+
+    <div class="footer__cols">
+      <div class="footer__col">
+        <div class="footer__title">Navegação</div>
+        <a href="/imoveis/">Imóveis</a>
+        <a href="/curadorias/">Curadorias</a>
+        <a href="/bairros/">Bairros</a>
+      </div>
+      <div class="footer__col">
+        <div class="footer__title">Contato</div>
+        <a target="_blank" rel="noopener" href="{{ site.whatsappBaseLink }}">WhatsApp: {{ site.whatsappDisplay }}</a>
+        {% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+        {% if site.instagram %}<a target="_blank" rel="noopener" href="{{ site.instagram }}">Instagram</a>{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="container footer__bottom muted">
+    © {{ ("" | date("yyyy")) }} {{ site.brandName }} · Santos/SP
+  </div>
+</footer>

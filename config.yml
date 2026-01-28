@@ -1,0 +1,44 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "src/uploads"
+public_folder: "/uploads"
+
+locale: "pt"
+
+collections:
+  - name: "imoveis"
+    label: "Imóveis"
+    folder: "src/imoveis"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Título (admin)", name: "title", widget: "string" }
+      - { label: "Título público", name: "titulo", widget: "string" }
+      - { label: "Código", name: "codigo", widget: "string", required: false }
+      - { label: "Finalidade", name: "finalidade", widget: "select", options: ["comprar","alugar","ambos"], default: "ambos" }
+      - { label: "Tipo", name: "tipo", widget: "select", options: ["apartamento","casa"], default: "apartamento" }
+      - { label: "Status", name: "status", widget: "select", options: ["disponivel","reservado","vendido","alugado"], default: "disponivel" }
+      - { label: "Bairro", name: "bairro", widget: "string" }
+      - { label: "Preço venda", name: "preco_venda", widget: "number", required: false, value_type: "int" }
+      - { label: "Preço aluguel", name: "preco_aluguel", widget: "number", required: false, value_type: "int" }
+      - { label: "Condomínio", name: "condominio", widget: "number", required: false, value_type: "int" }
+      - { label: "IPTU", name: "iptu", widget: "number", required: false, value_type: "int" }
+      - { label: "Área (m²)", name: "area_m2", widget: "number", required: false, value_type: "int" }
+      - { label: "Quartos", name: "quartos", widget: "number", required: false, value_type: "int" }
+      - { label: "Banheiros", name: "banheiros", widget: "number", required: false, value_type: "int" }
+      - { label: "Vagas", name: "vagas", widget: "number", required: false, value_type: "int" }
+      - { label: "Capa (imagem)", name: "capa", widget: "image", required: false }
+      - { label: "Fotos (galeria)", name: "fotos", widget: "list", required: false, field: {label: "Foto", name: "foto", widget: "image"} }
+      - { label: "Diferenciais", name: "diferenciais", widget: "list", required: false }
+      - label: "Curadorias"
+        name: "curadorias"
+        widget: "list"
+        required: false
+        field: { label: "Slug", name: "slug", widget: "string", hint: "Ex.: frente-mar, alto-padrao, mobiliados, oportunidades" }
+      - { label: "Descrição", name: "descricao", widget: "text" }
+      - { label: "Atualizado em", name: "updated", widget: "datetime", required: false, format: "YYYY-MM-DD" }
+    summary: "{{fields.codigo}} · {{fields.titulo}}"

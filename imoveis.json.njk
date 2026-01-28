@@ -1,0 +1,25 @@
+---
+permalink: "/data/imoveis.json"
+eleventyExcludeFromCollections: true
+---
+[
+{%- for item in collections.imoveis -%}
+  {
+    "url": "{{ item.url }}",
+    "codigo": {{ (item.data.codigo or "") | dump }},
+    "titulo": {{ (item.data.titulo or "") | dump }},
+    "bairro": {{ (item.data.bairro or "") | dump }},
+    "tipo": {{ (item.data.tipo or "") | dump }},
+    "finalidade": {{ (item.data.finalidade or "") | dump }},
+    "status": {{ (item.data.status or "") | dump }},
+    "area_m2": {{ (item.data.area_m2 or 0) | dump }},
+    "quartos": {{ (item.data.quartos or 0) | dump }},
+    "vagas": {{ (item.data.vagas or 0) | dump }},
+    "preco_venda": {{ (item.data.preco_venda or null) | dump }},
+    "preco_aluguel": {{ (item.data.preco_aluguel or null) | dump }},
+    "cover": {{ (item.data.capa or "") | dump }},
+    "date": {{ (item.data.date or "") | dump }},
+    "updated": {{ (item.data.updated or "") | dump }}
+  }{% if not loop.last %},{% endif %}
+{%- endfor -%}
+]

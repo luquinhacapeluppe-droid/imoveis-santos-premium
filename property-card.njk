@@ -1,0 +1,31 @@
+<article class="card">
+  <a href="{{ item.url }}" class="thumb" aria-label="{{ item.data.titulo }}">
+    <img src="{{ item.data.capa or '/assets/placeholder.jpg' }}" alt="{{ item.data.titulo }}">
+    <div class="pricePill">
+      {% set p = item.data.preco_venda or item.data.preco_aluguel %}
+      {{ p | brl if p else "Sob consulta" }}
+    </div>
+  </a>
+  <div class="cardBody">
+    <div class="cardTitle">{{ item.data.titulo }}</div>
+    <div class="meta">
+      <span>{{ item.data.bairro }}</span>
+      <span>·</span>
+      <span>{{ item.data.area_m2 or "--" }} m²</span>
+      <span>·</span>
+      <span>{{ item.data.quartos or 0 }} qtos</span>
+      <span>·</span>
+      <span>{{ item.data.vagas or 0 }} vagas</span>
+    </div>
+    <div class="ctaRow">
+      <a class="btn btn--small" href="{{ item.url }}">Detalhes</a>
+      <a class="btn btn--small btn--wa" target="_blank" rel="noopener"
+         href="{{ site.whatsappBaseLink }}?text={{ ('Olá! Tenho interesse no imóvel código ' ~ (item.data.codigo or '') ~ ' no bairro ' ~ item.data.bairro ~ '. Gostaria de mais informações e agendar uma visita.') | url_encode }}">
+        WhatsApp
+      </a>
+    </div>
+    {% if item.data.codigo %}
+      <div class="muted" style="font-size:12px;margin-top:10px">Código: {{ item.data.codigo }}</div>
+    {% endif %}
+  </div>
+</article>

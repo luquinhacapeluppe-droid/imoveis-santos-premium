@@ -1,0 +1,24 @@
+{
+  "lista": [
+    {
+      "nome": "Frente mar",
+      "slug": "frente-mar",
+      "descricao": "Vista, brisa e localização — seleção editorial."
+    },
+    {
+      "nome": "Alto padrão",
+      "slug": "alto-padrao",
+      "descricao": "Acabamentos e experiência premium, com curadoria."
+    },
+    {
+      "nome": "Mobiliados",
+      "slug": "mobiliados",
+      "descricao": "Pronto para morar: praticidade com estética."
+    },
+    {
+      "nome": "Oportunidades",
+      "slug": "oportunidades",
+      "descricao": "Boa relação custo-benefício dentro do seu perfil."
+    }
+  ]
+}

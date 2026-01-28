@@ -1,0 +1,126 @@
+---
+layout: layouts/base.njk
+title: "Imóveis selecionados em Santos"
+description: "Compra e locação com curadoria premium em Santos. Atendimento imediato no WhatsApp."
+---
+
+<section class="hero">
+  <div class="container heroGrid">
+    <div class="heroCard panel">
+      <div class="chip">Curadoria · Compra & Locação · Santos/SP</div>
+      <h1 class="h1">Imóveis selecionados em Santos.</h1>
+      <p class="lead">Compra e locação com curadoria, transparência e atendimento imediato no WhatsApp.</p>
+
+      <form class="search" action="/imoveis/" method="get">
+        <label class="field">
+          Finalidade
+          <select name="finalidade">
+            <option value="todos">Comprar ou alugar</option>
+            <option value="comprar">Comprar</option>
+            <option value="alugar">Alugar</option>
+          </select>
+        </label>
+        <label class="field">
+          Tipo
+          <select name="tipo">
+            <option value="todos">Apartamento ou casa</option>
+            <option value="apartamento">Apartamento</option>
+            <option value="casa">Casa</option>
+          </select>
+        </label>
+        <label class="field">
+          Bairro
+          <input name="bairro" placeholder="Ex.: Gonzaga, Ponta da Praia">
+        </label>
+        <label class="field">
+          Faixa de preço
+          <input name="pmax" inputmode="numeric" placeholder="Máximo (ex.: 800000)">
+        </label>
+
+        <div class="heroActions">
+          <button class="btn btn--primary" type="submit">Ver imóveis</button>
+          <a class="btn btn--wa" target="_blank" rel="noopener"
+             href="{{ site.whatsappBaseLink }}?text={{ 'Olá! Quero ajuda para encontrar um imóvel em Santos.' | url_encode }}">
+            Falar com especialista
+          </a>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel heroCard">
+      <div class="stack">
+        <div class="box">
+          <div class="muted">Atendimento</div>
+          <div style="font-size:18px;font-weight:700;margin-top:2px">Imediato no WhatsApp</div>
+          <div class="divider"></div>
+          <div class="muted">Diferenciais</div>
+          <div class="facts">
+            <span class="chip">Curadoria por perfil</span>
+            <span class="chip">Agendamento ágil</span>
+            <span class="chip">Transparência</span>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="muted">Coleções</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+            <a class="chip" href="/curadoria/frente-mar/">Frente mar</a>
+            <a class="chip" href="/curadoria/alto-padrao/">Alto padrão</a>
+            <a class="chip" href="/curadoria/mobiliados/">Mobiliados</a>
+            <a class="chip" href="/curadoria/oportunidades/">Oportunidades</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="sectionTitle">
+    <h2>Destaques</h2>
+    <a class="muted" href="/imoveis/">Ver todos</a>
+  </div>
+
+  <div class="grid grid--3">
+    {% for item in collections.imoveis | slice(0,6) %}
+      {% include "partials/property-card.njk" %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container">
+  <div class="sectionTitle">
+    <h2>Bairros de Santos</h2>
+    <a class="muted" href="/bairros/">Explorar</a>
+  </div>
+
+  <div class="grid grid--4">
+    {% for b in bairros.lista | slice(0,8) %}
+      <a class="card" href="/bairro/{{ b | slugify }}/">
+        <div class="cardBody">
+          <div class="cardTitle">{{ b }}</div>
+          <div class="muted" style="font-size:12px">Ver imóveis selecionados</div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container">
+  <div class="sectionTitle">
+    <h2>Agende uma visita</h2>
+    <span class="muted">Resposta rápida</span>
+  </div>
+  <div class="box">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <div>
+        <div style="font-weight:750;font-size:18px">Quer uma indicação precisa para o seu perfil?</div>
+        <div class="muted">Fale no WhatsApp e receba opções selecionadas.</div>
+      </div>
+      <a class="btn btn--wa" target="_blank" rel="noopener"
+         href="{{ site.whatsappBaseLink }}?text={{ 'Olá! Quero agendar um atendimento para compra/locação em Santos.' | url_encode }}">
+        Agendar atendimento
+      </a>
+    </div>
+  </div>
+</section>

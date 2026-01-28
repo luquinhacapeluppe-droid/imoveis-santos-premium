@@ -1,0 +1,118 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.imoveis
+  size: 1
+  alias: item
+permalink: "{{ item.url }}"
+---
+
+{% set d = item.data %}
+
+<div class="container">
+  <div class="propertyHeader">
+    <div>
+      <div class="chip">{{ d.tipo | capitalize }} · {{ d.finalidade | capitalize }}</div>
+      <h1>{{ d.titulo }}</h1>
+      <div class="muted">{{ d.bairro }} · Santos/SP {% if d.codigo %}· Código {{ d.codigo }}{% endif %}</div>
+    </div>
+
+    <a class="btn btn--wa" target="_blank" rel="noopener"
+       href="{{ site.whatsappBaseLink }}?text={{ ('Olá! Tenho interesse no imóvel código ' ~ (d.codigo or '') ~ ' no bairro ' ~ d.bairro ~ '. Gostaria de mais informações e agendar uma visita.') | url_encode }}">
+      Quero visitar (WhatsApp)
+    </a>
+  </div>
+
+  <div class="gallery">
+    <div class="big">
+      <img src="{{ d.capa or '/assets/placeholder.jpg' }}" alt="{{ d.titulo }}">
+    </div>
+    <div class="side">
+      {% for f in (d.fotos or []) | slice(0,2) %}
+        <div class="small">
+          <img src="{{ f }}" alt="{{ d.titulo }}">
+        </div>
+      {% endfor %}
+      {% if (d.fotos or []).length == 0 %}
+        <div class="small"><img src="/assets/placeholder.jpg" alt="{{ d.titulo }}"></div>
+        <div class="small"><img src="/assets/placeholder.jpg" alt="{{ d.titulo }}"></div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="twoCol">
+    <div class="box">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between">
+        <div>
+          {% if d.preco_venda %}
+            <div class="muted">Preço de venda</div>
+            <div style="font-size:22px;font-weight:800">{{ d.preco_venda | brl }}</div>
+          {% elif d.preco_aluguel %}
+            <div class="muted">Aluguel</div>
+            <div style="font-size:22px;font-weight:800">{{ d.preco_aluguel | brl }}</div>
+          {% else %}
+            <div style="font-size:22px;font-weight:800">Sob consulta</div>
+          {% endif %}
+          <div class="muted" style="font-size:12px;margin-top:4px">
+            {% if d.condominio %}Condomínio {{ d.condominio | brl }}{% endif %}
+            {% if d.iptu %}{% if d.condominio %} · {% endif %}IPTU {{ d.iptu | brl }}{% endif %}
+          </div>
+        </div>
+
+        <div class="facts">
+          <span class="chip">{{ d.area_m2 or "--" }} m²</span>
+          <span class="chip">{{ d.quartos or 0 }} quartos</span>
+          <span class="chip">{{ d.banheiros or 0 }} banheiros</span>
+          <span class="chip">{{ d.vagas or 0 }} vagas</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="font-weight:750">Descrição</div>
+      <p class="muted">{{ d.descricao }}</p>
+
+      {% if d.diferenciais %}
+        <div style="font-weight:750;margin-top:8px">Diferenciais</div>
+        <div class="facts" style="margin-top:10px">
+          {% for x in d.diferenciais %}
+            <span class="chip">{{ x }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="divider"></div>
+      <a class="btn btn--wa" target="_blank" rel="noopener"
+         href="{{ site.whatsappBaseLink }}?text={{ ('Olá! Quero um vídeo/tour do imóvel código ' ~ (d.codigo or '') ~ ' (' ~ d.bairro ~ ').') | url_encode }}">
+        Solicitar vídeo do imóvel
+      </a>
+    </div>
+
+    <aside class="box">
+      <div style="font-weight:750">Atendimento</div>
+      <div class="muted" style="margin-top:6px">Me diga:</div>
+      <div class="stack" style="margin-top:10px">
+        <div class="chip">• compra ou locação</div>
+        <div class="chip">• faixa de preço</div>
+        <div class="chip">• bairros preferidos</div>
+        <div class="chip">• prazo e urgência</div>
+      </div>
+      <div class="divider"></div>
+      <a class="btn btn--wa" target="_blank" rel="noopener"
+         href="{{ site.whatsappBaseLink }}?text={{ ('Olá! Tenho interesse no imóvel código ' ~ (d.codigo or '') ~ ' e gostaria de agendar visita. Minha disponibilidade é:') | url_encode }}">
+        Agendar visita
+      </a>
+    </aside>
+  </div>
+
+  <div class="sectionTitle">
+    <h2>Imóveis similares</h2>
+    <a class="muted" href="/imoveis/">Ver todos</a>
+  </div>
+
+  <div class="grid grid--3">
+    {% for other in collections.imoveis | slice(0,6) %}
+      {% include "partials/property-card.njk" with { item: other } %}
+    {% endfor %}
+  </div>
+</div>

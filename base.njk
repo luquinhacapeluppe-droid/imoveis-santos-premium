@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{% if title %}{{ title }} · {{ site.brandName }}{% else %}{{ site.brandName }} · Imóveis em {{ site.city }}{% endif %}</title>
+  <meta name="description" content="{% if description %}{{ description }}{% else %}Compra e locação com curadoria premium em Santos. Atendimento imediato no WhatsApp.{% endif %}">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  {% include "partials/header.njk" %}
+  <main class="main">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+  {% include "partials/whatsapp-float.njk" %}
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
